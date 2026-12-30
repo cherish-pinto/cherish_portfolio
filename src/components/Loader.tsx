@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { clock } from "@/lib/timeline";
-import { Mark } from "./ui";
 
 const CELLS = 14;
 
@@ -53,8 +52,7 @@ export default function Loader({ ready, onIntro }: { ready: boolean; onIntro: ()
   return (
     <div ref={root} className="loader fixed inset-0 z-[90] grid place-items-center bg-void" role="status" aria-label="Loading portfolio">
       <div className="w-[min(72vw,30rem)]">
-        <div data-load-ui className="mb-8 flex items-end justify-between">
-          <Mark className="size-12" />
+        <div data-load-ui className="mb-8 flex items-end justify-end">
           <span ref={pct} className="text-5xl font-semibold tracking-[-0.045em] tabular-nums">000</span>
         </div>
         <div data-load-bar className="flex gap-[3px]">

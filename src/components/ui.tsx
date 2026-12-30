@@ -2,16 +2,6 @@
 import type { ReactNode } from "react";
 import { go } from "@/lib/scroll";
 
-/** Two interlocking brackets: a C and a J turned into code. */
-export function Mark({ className, mono }: { className?: string; mono?: boolean }) {
-  return (
-    <svg viewBox="8 8 48 48" className={className} aria-hidden>
-      <path d="M47 10H26L10 26v14h11v-9l10-10h16z" fill={mono ? "currentColor" : "#12abfb"} />
-      <path d="M17 54h21l16-16V24H43v9L33 43H17z" fill={mono ? "currentColor" : "#1257c4"} />
-    </svg>
-  );
-}
-
 export function Arrow({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>

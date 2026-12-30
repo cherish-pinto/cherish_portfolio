@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { getLenis } from "@/lib/scroll";
 import { person } from "@/lib/content";
-import { Go, Mark, Roll } from "./ui";
+import { Go, Roll } from "./ui";
 
 const MAIN = [["About", "about"], ["Expertise", "expertise"], ["Projects", "projects"]];
 const ALL = [
@@ -95,15 +95,12 @@ export default function Nav() {
   return (
     <>
       <header ref={bar} className="nav fixed inset-x-0 top-0 z-[70] flex items-center justify-between px-[var(--pad)] py-[clamp(1rem,2.1vw,2.4rem)]">
-        <Go to="top" onClick={close} aria-label="Cherish John Pinto, back to top" className="flex items-center gap-4">
-          <Mark className="size-[clamp(2.4rem,3.4vw,3.9rem)]" />
-        </Go>
         <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 gap-[3.4vw] text-[clamp(1rem,1.1vw,1.28rem)] font-light text-[#8b94a5] lg:flex">
           {MAIN.map(([label, id]) => (
             <Go key={id} to={id} onClick={close}><Roll>{label}</Roll></Go>
           ))}
         </nav>
-        <div className="flex items-center gap-[2vw]">
+        <div className="ml-auto flex items-center gap-[2vw]">
           <Go to="contact" onClick={close} className="btn btn-line hidden !font-light !normal-case !tracking-normal !text-[clamp(1rem,1.1vw,1.28rem)] sm:inline-flex">
             <span>Contact</span>
           </Go>
@@ -115,7 +112,6 @@ export default function Nav() {
       </header>
 
       <div ref={menu} id="menu" role="dialog" aria-modal="true" aria-label="Menu" className="invisible fixed inset-0 z-[65] overflow-y-auto bg-[#04060c]" data-lenis-prevent>
-        <Mark mono className="pointer-events-none absolute -right-[12vw] top-[14vh] h-[110vh] w-auto text-[#080b13]" />
         <div className="relative flex min-h-full flex-col justify-between gap-10 px-[var(--pad)] pb-10 pt-[max(7rem,15vh)]">
           <ul className="grid gap-x-10 gap-y-[1.1vh] md:grid-cols-2">
             {ALL.map(([label, id], i) => (

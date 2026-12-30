@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { expertise, mailto, person, projects } from "@/lib/content";
-import { Arrow, Go, Mark, Roll } from "./ui";
+import { Arrow, Go, Roll } from "./ui";
 
 export default function Footer() {
   const [msg, setMsg] = useState("");
@@ -10,7 +10,6 @@ export default function Footer() {
   const ext = { target: "_blank", rel: "noreferrer" };
   return (
     <footer className="relative z-10 overflow-hidden bg-black px-[var(--pad)] pb-8 pt-[12svh]">
-      <Mark mono className="pointer-events-none absolute -bottom-[18%] left-[28%] h-[115%] w-auto text-[#07090d]" />
       <div className="relative grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="max-md:col-span-2">
           <h2 className={head}>Based in</h2>
